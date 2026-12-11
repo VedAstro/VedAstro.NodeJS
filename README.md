@@ -1,7 +1,7 @@
 <h1 align="center">🪐 VedAstro for Node.js</h1>
 
 <p align="center">
-  <em>The most comprehensive Vedic astrology library for Node.js — 684 calculations, one <code>await</code> away.</em>
+  <em>Use the VedAstro API to add Vedic birth charts, planetary positions, daily Panchanga, and compatibility reports to Node.js apps.</em>
 </p>
 
 <p align="center">
@@ -14,15 +14,13 @@
 
 ---
 
-### 🎯 Built for Real Apps
+## What you can calculate
 
-Perfect for:
-- 📱 **Horoscope mobile & web apps** - Get 200+ life predictions instantly
-- 💑 **Marriage matching services** - 16-factor Kuta compatibility analysis
-- 📅 **Daily panchanga widgets** - Tithi, Nakshatra, Yoga, Karana
-- 🔮 **AI astrology chatbots** - Natural language birth chart queries
-- 📊 **Astrological research** - Batch process thousands of charts
-- 🌟 **Numerology calculators** - Chaldean system with life aspect scores
+- **Birth charts** with planetary positions, houses, and divisional charts.
+- **Daily Panchanga** with tithi, nakshatra, yoga, and karana.
+- **Planetary transits and Dasa periods** for a birth chart.
+- **Marriage compatibility** using traditional Kuta matching.
+- **Numerology** using birth, destiny, and name numbers.
 
 **Zero runtime dependencies.** The package ships generated TypeScript declarations, so every one of the 684 methods is autocompleted and type-checked in your editor.
 
