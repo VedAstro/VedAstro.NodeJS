@@ -49,6 +49,20 @@ async function request(endpoint, args) {
   (names || []).forEach((name, index) => {
     if (args[index] !== undefined) params[name] = wireValue(args[index]);
   });
+  return send(endpoint, params);
+}
+
+async function call(endpoint, parameters = {}) {
+  if (typeof endpoint !== 'string' || !/^[A-Za-z0-9]+$/.test(endpoint)) {
+    throw new TypeError('endpoint must be a calculation method name');
+  }
+  if (parameters === null || typeof parameters !== 'object' || Array.isArray(parameters)) {
+    throw new TypeError('parameters must be a JSON object');
+  }
+  return send(endpoint, { ...wireValue(parameters) });
+}
+
+async function send(endpoint, params) {
   if (apiKey) params.APIKey = apiKey;
   const ayanamsa = ayanamsaContext.getStore() ?? defaultAyanamsa;
   if (ayanamsa) params.Ayanamsa = ayanamsa;
@@ -136,6 +150,7 @@ async function checkForUpdate() {
 
 const client = {
   request,
+  call,
   SetAPIKey(value) { apiKey = value || undefined; },
   SetAyanamsa(value) { defaultAyanamsa = validateAyanamsa(value); },
   GetAyanamsa() { return ayanamsaContext.getStore() ?? defaultAyanamsa; },

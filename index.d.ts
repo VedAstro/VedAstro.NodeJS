@@ -17,6 +17,8 @@ export declare class Time {
   url_time_string(): string;
   toString(): string;
 }
+export declare function call(endpoint: string, parameters?: Record<string, JsonValue>): Promise<JsonValue>;
+
 export declare const Calculate: typeof import('./src/generated/calculate.js').Calculate & {
   SetAPIKey(apiKey: string | null): void;
   SetAyanamsa(ayanamsa: string | number | null): void;
